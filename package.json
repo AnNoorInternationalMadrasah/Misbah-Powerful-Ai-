@@ -1,0 +1,17 @@
+
+{
+  "name": "misbah-powerful-ai",
+  "version": "1.0.0",
+  "description": "MISBAH POWERFUL AI Assistant",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
