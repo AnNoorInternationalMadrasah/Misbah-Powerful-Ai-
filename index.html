@@ -3,95 +3,166 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070b10">
+<meta name="theme-color" content="#050914">
 <title>MISBAH POWERFUL AI</title>
 <style>
-:root{color-scheme:dark;--bg:#070b10;--panel:#101923;--panel2:#0b131b;--line:#243544;--text:#eaf4fb;--muted:#8da2b3;--green:#55f0b0;--cyan:#62dfff;--gold:#eac47a;--danger:#ff777e}
-*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:Inter,system-ui,-apple-system,"Noto Sans Bengali",sans-serif;background:radial-gradient(ellipse at 50% 30%,#122b2b 0,#0a1219 42%,#06090e 100%);color:var(--text);overflow:hidden}
-button,input,textarea{font:inherit}button{cursor:pointer;color:inherit}.app{height:100dvh;max-width:980px;margin:auto;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:flex;flex-direction:column;min-height:0}
-header{height:62px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;gap:12px}
-.brand{font-size:clamp(15px,4vw,21px);font-weight:900;letter-spacing:.08em;background:linear-gradient(90deg,#f5ffff,var(--green),var(--cyan));color:transparent;background-clip:text}
-.headright{display:flex;align-items:center;gap:9px}.online{font-size:10px;color:var(--green);letter-spacing:.12em}.led{display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green);margin-right:5px}
-.icon{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:#111d27}
+:root{color-scheme:dark;--bg:#050914;--panel:rgba(12,22,39,.78);--line:rgba(142,190,255,.18);--text:#edf7ff;--muted:#91a7c2;--accent:#66e5ff;--accent2:#8d79ff;--glow:rgba(80,190,255,.32);--planet-size:clamp(210px,48vw,340px)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:Inter,system-ui,"Noto Sans Bengali",sans-serif}button,input,textarea{font:inherit}button{color:inherit;cursor:pointer}
+body{background:radial-gradient(ellipse at 50% 38%,#122b50 0,#091329 42%,#03050d 100%)}
+#space{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+.app{position:relative;z-index:1;height:100dvh;max-width:1100px;margin:auto;padding:env(safe-area-inset-top) 14px env(safe-area-inset-bottom);display:flex;flex-direction:column;min-height:0}
+header{height:58px;flex:none;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff17;gap:10px}
+.brand{font-weight:950;letter-spacing:.09em;font-size:clamp(14px,3.6vw,21px);background:linear-gradient(90deg,#fff,var(--accent),var(--accent2));color:transparent;background-clip:text}
+.headright{display:flex;align-items:center;gap:9px}.status{font-size:10px;letter-spacing:.1em;color:var(--accent)}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 12px var(--accent);margin-right:5px}
+.iconbtn{width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:var(--panel);font-size:18px}
 main{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;position:relative}
-.corearea{height:min(38vh,330px);min-height:205px;display:flex;align-items:center;justify-content:center;position:relative;width:100%;flex:none}
-canvas{width:min(72vw,310px);height:min(72vw,310px);max-height:310px;max-width:310px}
-.corecaption{position:absolute;bottom:12px;font-size:10px;letter-spacing:.25em;color:#a8c6ce}
-.state{position:absolute;bottom:-7px;font-size:11px;color:var(--green);letter-spacing:.14em}
-.callrow{display:flex;gap:12px;align-items:center;justify-content:center;margin:15px 0 12px;flex:none}
-.call{border:0;border-radius:999px;padding:14px 25px;background:linear-gradient(135deg,#29b982,#147c71);font-weight:800;box-shadow:0 0 25px #35dca344}
-.smallbtn{border:1px solid var(--line);background:#101b25;border-radius:14px;padding:12px 15px}
-.smallbtn.active{border-color:var(--green);color:var(--green)}
-.conversation{width:100%;flex:1;min-height:70px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:#0b131bdc;padding:12px;margin:0 0 10px;scrollbar-width:thin}
+.scene{width:100%;height:min(46vh,390px);min-height:245px;display:flex;align-items:center;justify-content:center;position:relative;flex:none;perspective:1000px;touch-action:pan-y}
+.orbit-system{width:var(--planet-size);height:var(--planet-size);position:relative;transform-style:preserve-3d;transition:transform .25s ease;will-change:transform}
+.planet{position:absolute;inset:9%;border-radius:50%;overflow:hidden;transform-style:preserve-3d;background:
+radial-gradient(circle at 32% 27%,#b7f4ff 0 2%,transparent 12%),
+radial-gradient(ellipse at 36% 35%,#56c9a0 0 8%,transparent 9%),
+radial-gradient(ellipse at 66% 55%,#268a79 0 13%,transparent 14%),
+radial-gradient(ellipse at 30% 68%,#3f9d72 0 12%,transparent 13%),
+radial-gradient(circle at 35% 30%,#4ba5d8,#1765a7 45%,#071b45 76%);
+box-shadow:inset -28px -18px 45px #010513,inset 12px 8px 25px #b8f7ff66,0 0 28px var(--glow),0 0 85px var(--glow);animation:planetTurn 28s linear infinite}
+.planet:before{content:"";position:absolute;inset:-10%;border-radius:50%;background:repeating-linear-gradient(0deg,transparent 0 17px,#ffffff0b 18px 19px);transform:rotate(-18deg);mix-blend-mode:screen}
+.planet:after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(105deg,transparent 35%,#d6f7ff25 48%,transparent 62%);animation:shine 7s ease-in-out infinite}
+.continent{position:absolute;background:linear-gradient(135deg,#9ad78a,#267d65);filter:drop-shadow(0 2px 2px #062);opacity:.9}
+.c1{width:30%;height:22%;left:20%;top:28%;border-radius:55% 35% 60% 25%;transform:rotate(22deg)}
+.c2{width:17%;height:29%;left:56%;top:43%;border-radius:40% 60% 35% 55%;transform:rotate(-18deg)}
+.c3{width:13%;height:13%;left:38%;top:65%;border-radius:55% 30% 50% 35%}
+.atmosphere{position:absolute;inset:2%;border-radius:50%;border:1px solid #9deaff66;box-shadow:0 0 25px #5bdfff66,inset 0 0 22px #64dfff33;pointer-events:none}
+.ring{position:absolute;left:-12%;top:32%;width:124%;height:36%;border:2px solid color-mix(in srgb,var(--accent) 65%,transparent);border-radius:50%;transform:rotateX(68deg) rotateZ(-18deg);box-shadow:0 0 15px var(--glow);animation:ringPulse 5s ease-in-out infinite}
+.moon{position:absolute;width:13%;height:13%;right:1%;top:16%;border-radius:50%;background:radial-gradient(circle at 30% 28%,#fff,#a8b9d3 35%,#34435f 75%);box-shadow:0 0 20px #a9c9ff77;animation:moonOrbit 12s linear infinite}
+.scene-label{position:absolute;bottom:7px;text-align:center;font-size:10px;letter-spacing:.24em;color:#c5d9f1;text-shadow:0 0 12px var(--accent)}
+.scene-state{position:absolute;bottom:-10px;font-size:11px;color:var(--accent);letter-spacing:.13em}
+@keyframes planetTurn{0%{filter:hue-rotate(0)}50%{filter:hue-rotate(12deg)}100%{filter:hue-rotate(0)}}
+@keyframes shine{0%,100%{transform:translateX(-20%)}50%{transform:translateX(20%)}}
+@keyframes ringPulse{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes moonOrbit{from{transform:rotate(0) translateX(0)}50%{transform:translate(-18px,12px)}to{transform:rotate(360deg) translateX(0)}}
+.scene[data-motion="pulse"] .planet{animation:planetTurn 28s linear infinite,planetPulse 3s ease-in-out infinite}
+@keyframes planetPulse{50%{transform:scale(1.045)}}
+.scene[data-motion="float"] .orbit-system{animation:float 5s ease-in-out infinite}
+@keyframes float{50%{translate:0 -12px}}
+.scene[data-motion="spin"] .orbit-system{animation:slowSpin 18s linear infinite}
+@keyframes slowSpin{to{transform:rotateY(360deg)}}
+.scene[data-motion="wave"] .ring{animation:ringWave 3s ease-in-out infinite}
+@keyframes ringWave{50%{transform:rotateX(58deg) rotateZ(8deg) scale(1.12)}}
+.scene[data-motion="glow"] .planet{box-shadow:inset -28px -18px 45px #010513,0 0 35px var(--accent),0 0 110px var(--glow)}
+.callrow{display:flex;align-items:center;justify-content:center;gap:10px;margin:10px 0 12px;flex:none}
+.call{border:0;border-radius:999px;padding:14px 24px;font-weight:850;background:linear-gradient(120deg,var(--accent),var(--accent2));color:#06101d;box-shadow:0 0 28px var(--glow)}
+.subbtn{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:12px 14px}
+.subbtn.active{border-color:var(--accent);color:var(--accent)}
+.conversation{width:100%;flex:1;min-height:65px;overflow:auto;border:1px solid var(--line);border-radius:18px;background:rgba(5,12,25,.72);backdrop-filter:blur(12px);padding:10px;margin:0 0 8px;scrollbar-width:thin}
 .msg{max-width:88%;padding:10px 12px;margin:7px 0;border-radius:14px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere}
-.msg.user{margin-left:auto;background:#123b3b;border:1px solid #3caaa566;border-bottom-right-radius:4px}
-.msg.ai{margin-right:auto;background:#14212c;border:1px solid #5cc9e522;border-bottom-left-radius:4px}
-.msg img{display:block;max-width:190px;max-height:170px;border-radius:10px;margin-top:7px}
-.typing{font-size:12px;color:var(--muted);padding:4px 8px}
-.composer{width:100%;display:flex;align-items:flex-end;gap:8px;padding:9px;border:1px solid var(--line);border-radius:18px;background:#101923;flex:none;margin-bottom:8px}
-#message{flex:1;min-width:0;max-height:110px;resize:none;background:transparent;color:var(--text);border:0;outline:0;padding:9px 4px;font-size:14px}
-.send{background:var(--green);color:#062018;border:0;border-radius:12px;padding:11px 15px;font-weight:900}
-.attach{position:relative;overflow:hidden}.attach input{position:absolute;inset:0;opacity:0;width:100%;cursor:pointer}
-.preview{display:none;width:100%;padding:7px 12px;color:var(--muted);font-size:12px}
-.toolbar{display:flex;justify-content:center;gap:8px;padding:3px 0 10px;flex:none}.tool{border:1px solid #ffffff14;background:transparent;color:var(--muted);border-radius:10px;padding:7px 11px;font-size:11px}
-footer{text-align:center;color:#607684;font-size:9px;letter-spacing:.13em;padding:0 0 7px;flex:none}
-.modal{display:none;position:fixed;inset:0;background:#000b;z-index:5;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.sheet{width:min(480px,100%);background:#101923;border:1px solid var(--line);border-radius:18px;padding:18px}.sheet h2{font-size:17px;margin:0 0 14px}.sheet label{display:block;color:var(--muted);font-size:12px;margin:12px 0 5px}.sheet input,.sheet textarea{width:100%;background:#080f16;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:11px}.sheet .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}
-@media(min-width:700px){.app{padding-left:24px;padding-right:24px}.corearea{height:290px}.conversation{max-width:850px}.composer,.preview,.toolbar{max-width:850px}.composer{margin-left:auto;margin-right:auto}}
-@media(max-height:650px){.corearea{height:175px;min-height:155px}.corearea canvas{width:170px;height:170px}.callrow{margin:8px 0}.conversation{min-height:50px}}
+.msg.user{margin-left:auto;background:#123e50;border:1px solid #5ddcff44;border-bottom-right-radius:4px}
+.msg.ai{margin-right:auto;background:#18243a;border:1px solid #9b9dff22;border-bottom-left-radius:4px}
+.msg img{display:block;max-width:180px;max-height:150px;border-radius:10px;margin-top:7px}
+.composer{width:100%;display:flex;align-items:flex-end;gap:8px;padding:8px;border:1px solid var(--line);border-radius:17px;background:var(--panel);backdrop-filter:blur(12px);flex:none;margin-bottom:7px}
+#message{flex:1;min-width:0;max-height:95px;resize:none;background:transparent;color:var(--text);border:0;outline:0;padding:9px 4px;font-size:14px}
+.send{background:var(--accent);color:#06101d;border:0;border-radius:12px;padding:11px 15px;font-weight:900}
+.attach{position:relative;overflow:hidden}.attach input{position:absolute;inset:0;opacity:0;width:100%}
+.toolbar{display:flex;justify-content:center;gap:7px;padding:2px 0 8px;flex:none}.tool{border:1px solid #ffffff18;background:#ffffff08;color:var(--muted);border-radius:10px;padding:7px 10px;font-size:11px}
+footer{text-align:center;color:#7088a8;font-size:9px;letter-spacing:.13em;padding:0 0 6px;flex:none}
+.drawer{position:fixed;inset:0;z-index:5;background:#000a;display:none;justify-content:flex-end}.drawer.open{display:flex}
+.panel{height:100%;width:min(440px,92vw);overflow:auto;background:#091323;border-left:1px solid var(--line);padding:18px;box-shadow:-20px 0 60px #0008}
+.panelhead{display:flex;justify-content:space-between;align-items:center;position:sticky;top:-18px;background:#091323;padding:8px 0 14px;z-index:2}
+.panel h2{font-size:18px;margin:0}.section-title{font-size:12px;color:var(--accent);letter-spacing:.12em;margin:18px 0 9px}
+.themegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.theme{border:1px solid var(--line);border-radius:12px;padding:9px 6px;background:#101d31;text-align:left;font-size:11px;min-height:58px}
+.theme i{display:block;width:100%;height:7px;border-radius:8px;margin-bottom:7px;background:var(--swatch)}
+.theme.selected{outline:2px solid var(--accent);border-color:transparent}
+.control{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff10;font-size:13px;color:var(--muted)}
+.control select,.control input[type=range]{max-width:52%;accent-color:var(--accent);background:#101d31;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:6px}
+.toggle{accent-color:var(--accent);width:18px;height:18px}
+.note{font-size:11px;color:var(--muted);line-height:1.6;background:#101d31;border:1px solid var(--line);padding:10px;border-radius:10px;margin-top:12px}
+@media(min-width:760px){.app{padding-left:24px;padding-right:24px}.scene{height:360px}.conversation,.composer,.toolbar{max-width:900px}.conversation,.composer{margin-left:auto;margin-right:auto}}
+@media(max-height:690px){.scene{height:220px;min-height:210px}.orbit-system{width:205px;height:205px}.callrow{margin:5px 0}.conversation{min-height:45px}}
 </style>
 </head>
 <body>
+<canvas id="space"></canvas>
 <div class="app">
-<header><div class="brand">MISBAH POWERFUL AI</div><div class="headright"><span class="online"><i class="led"></i><span id="connection">READY</span></span><button class="icon" id="settings" aria-label="Settings">⚙</button></div></header>
+<header><div class="brand">MISBAH POWERFUL AI</div><div class="headright"><span class="status"><i class="dot"></i><span id="connection">READY</span></span><button class="iconbtn" id="openSettings" aria-label="Customize">⚙</button></div></header>
 <main>
- <section class="corearea"><canvas id="core" aria-label="Animated AI core"></canvas><div class="corecaption">MISBAH AI CORE</div><div class="state" id="state">READY TO TALK</div></section>
- <div class="callrow"><button class="call" id="call">☎ START VOICE</button><button class="smallbtn" id="stop" title="Stop">■</button><button class="smallbtn" id="mute" title="Mute voice">🔊</button></div>
- <section class="conversation" id="conversation" aria-live="polite"><div class="msg ai">আসসালামু আলাইকুম! আমি MISBAH POWERFUL AI। লিখে অথবা ভয়েসে কথা বলো।</div></section>
- <div class="preview" id="preview"></div>
- <form class="composer" id="form"><button class="smallbtn attach" type="button" aria-label="Attach image">＋<input id="image" type="file" accept="image/*"></button><textarea id="message" rows="1" placeholder="এখানে মেসেজ লিখুন..." autocomplete="off"></textarea><button class="send" id="send" type="submit">➤</button></form>
- <div class="toolbar"><button class="tool" id="newchat">নতুন চ্যাট</button><button class="tool" id="history">চ্যাট ইতিহাস</button><button class="tool" id="clear">মুছে ফেলুন</button></div>
-</main>
-<footer>PRIVATE AI WORKSPACE · MISBAH POWERFUL AI</footer>
+<section class="scene" id="scene" data-motion="float" aria-label="Interactive 3D planet">
+ <div class="orbit-system" id="orbitSystem">
+  <div class="ring"></div><div class="planet"><i class="continent c1"></i><i class="continent c2"></i><i class="continent c3"></i></div><div class="atmosphere"></div><div class="moon"></div>
+ </div>
+ <div class="scene-label">MISBAH AI · COSMIC CORE</div><div class="scene-state" id="state">READY TO CONNECT</div>
+</section>
+<div class="callrow"><button class="call" id="call">◉ START LIVE VOICE</button><button class="subbtn" id="stop" title="Stop">■</button><button class="subbtn" id="mute" title="Mute speaker">🔊</button></div>
+<section class="conversation" id="conversation" aria-live="polite"><div class="msg ai">আসসালামু আলাইকুম! আমি MISBAH POWERFUL AI। লিখে কথা বলতে পারো, অথবা Live Voice চালু করতে পারো।</div></section>
+<form class="composer" id="form"><button class="subbtn attach" type="button" aria-label="Attach image">＋<input id="image" type="file" accept="image/*"></button><textarea id="message" rows="1" placeholder="এখানে মেসেজ লিখুন..." autocomplete="off"></textarea><button class="send" type="submit">➤</button></form>
+<div class="toolbar"><button class="tool" id="newchat">নতুন চ্যাট</button><button class="tool" id="history">চ্যাট ইতিহাস</button><button class="tool" id="clear">মুছে ফেলুন</button></div>
+</main><footer>PRIVATE AI WORKSPACE · MISBAH POWERFUL AI</footer>
 </div>
-<div class="modal" id="modal"><div class="sheet"><h2>সেটিংস</h2><label>AI API endpoint</label><input id="endpoint" value="/api/chat"><label>ভয়েস ভাষা</label><input id="language" value="bn-BD"><label>সহকারী পরিচিতি / নির্দেশনা</label><textarea id="persona" rows="3">তুমি MISBAH POWERFUL AI। ব্যবহারকারীর ভাষায় বন্ধুসুলভ, পরিষ্কার ও সহায়ক উত্তর দেবে।</textarea><div class="actions"><button class="smallbtn" id="close">বন্ধ</button><button class="call" id="save">সেভ</button></div></div></div>
+<div class="drawer" id="drawer"><aside class="panel">
+<div class="panelhead"><h2>কাস্টমাইজেশন স্টুডিও</h2><button class="iconbtn" id="closeSettings">✕</button></div>
+<div class="section-title">৩০টি COSMIC THEME</div><div class="themegrid" id="themeGrid"></div>
+<div class="section-title">অ্যানিমেশন ও 3D কন্ট্রোল</div>
+<label class="control">অ্যানিমেশন স্টাইল<select id="motion"><option value="float">Floating Planet</option><option value="spin">Slow 3D Rotation</option><option value="pulse">Pulse Glow</option><option value="wave">Orbit Wave</option><option value="glow">Cosmic Glow</option></select></label>
+<label class="control">অটো অ্যানিমেশন<input class="toggle" id="autoMotion" type="checkbox" checked></label>
+<label class="control">অ্যানিমেশন গতি<input id="speed" type="range" min="1" max="10" value="5"></label>
+<label class="control">3D টাচ রেসপন্স<input class="toggle" id="touch3d" type="checkbox" checked></label>
+<label class="control">তারার ব্যাকগ্রাউন্ড<input class="toggle" id="stars" type="checkbox" checked></label>
+<label class="control">গ্রহের রিং<input class="toggle" id="rings" type="checkbox" checked></label>
+<label class="control">চাঁদ দেখাও<input class="toggle" id="moonToggle" type="checkbox" checked></label>
+<label class="control">কোরের আকার<select id="coreSize"><option value="small">ছোট</option><option value="normal" selected>মাঝারি</option><option value="large">বড়</option></select></label>
+<div class="section-title">ভয়েস সেটিংস</div>
+<label class="control">ভাষা<select id="voiceLanguage"><option value="bn-BD">বাংলা (বাংলাদেশ)</option><option value="en-US">English (US)</option><option value="hi-IN">हिन्दी</option></select></label>
+<label class="control">স্পিকার<input class="toggle" id="speaker" type="checkbox" checked></label>
+<div class="note">Live Voice-এর প্রকৃত দ্বিমুখী অডিও চালু করতে সার্ভারে Gemini Live API session/token endpoint যুক্ত করতে হবে। শুধু HTML দিয়ে API Key নিরাপদে রাখা বা Live session তৈরি করা যায় না।</div>
+</aside></div>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
-const conversation=$('conversation');let recognition=null,callActive=false,muted=false,busy=false,selectedImage=null,history=JSON.parse(localStorage.getItem('misbah_chat_history')||'[]');
-let endpoint=localStorage.getItem('misbah_endpoint')||'/api/chat',language=localStorage.getItem('misbah_language')||'bn-BD',persona=localStorage.getItem('misbah_persona')||'তুমি MISBAH POWERFUL AI। ব্যবহারকারীর ভাষায় বন্ধুসুলভ, পরিষ্কার ও সহায়ক উত্তর দেবে।';
-function status(s){$('state').textContent=s.toUpperCase();$('connection').textContent=s.toUpperCase()}
-function addMessage(text,who,imageUrl){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;if(imageUrl){const img=document.createElement('img');img.src=imageUrl;img.alt='আপলোড করা ছবি';el.appendChild(img)}conversation.appendChild(el);conversation.scrollTop=conversation.scrollHeight;history.push({text,who,time:Date.now()});history=history.slice(-100);localStorage.setItem('misbah_chat_history',JSON.stringify(history));return el}
-function loadHistory(){if(history.length){conversation.innerHTML='';history.forEach(m=>{const el=document.createElement('div');el.className='msg '+m.who;el.textContent=m.text;conversation.appendChild(el)});conversation.scrollTop=conversation.scrollHeight}}
-function speak(text){if(muted||!window.speechSynthesis)return Promise.resolve();return new Promise(resolve=>{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=language;u.rate=1;u.onstart=()=>status('AI SPEAKING');u.onend=()=>{status(callActive?'LISTENING':'READY');resolve()};u.onerror=()=>resolve();speechSynthesis.speak(u)})}
-async function sendMessage(text,imageData){if(busy||(!text.trim()&&!imageData))return;busy=true;addMessage(text||'এই ছবিটি দেখো।','user',imageData||null);$('message').value='';$('preview').style.display='none';$('image').value='';selectedImage=null;status('THINKING');$('send').disabled=true;
-try{const payload={message:text,context:persona,history:history.slice(-20).map(x=>({role:x.who==='user'?'user':'assistant',content:x.text}))};if(imageData)payload.image=imageData;
-const res=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});let data;try{data=await res.json()}catch{throw new Error('সার্ভার থেকে সঠিক JSON উত্তর আসেনি')};if(!res.ok)throw new Error(data.error||data.message||'HTTP '+res.status);const answer=data.reply||data.response||data.text||data.message||data.choices?.[0]?.message?.content;if(!answer)throw new Error('সার্ভার উত্তরে AI reply পাওয়া যায়নি');addMessage(answer,'ai');await speak(answer);
-}catch(err){addMessage('সংযোগে সমস্যা: '+err.message+'। সার্ভারের /api/chat endpoint পরীক্ষা করুন।','ai');status('CONNECTION ERROR')}
-finally{busy=false;$('send').disabled=false;if(callActive&&!busy)startListening()}}
-function stopListening(){if(recognition){try{recognition.onend=null;recognition.stop()}catch{}recognition=null}}
-function startListening(){if(!callActive||busy)return;const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){status('VOICE NOT SUPPORTED');addMessage('এই ব্রাউজারে speech recognition সমর্থিত নয়। Android Chrome-এ মাইক্রোফোন অনুমতি দিয়ে চেষ্টা করো।','ai');callActive=false;return}
-stopListening();recognition=new SR();recognition.lang=language;recognition.continuous=false;recognition.interimResults=false;recognition.maxAlternatives=1;
-recognition.onstart=()=>status('LISTENING');recognition.onresult=e=>{const heard=e.results[0][0].transcript;if(heard.trim())sendMessage(heard,selectedImage)};
-recognition.onerror=e=>{if(e.error!=='no-speech'&&e.error!=='aborted')status('VOICE ERROR')};
-recognition.onend=()=>{recognition=null;if(callActive&&!busy)setTimeout(startListening,450)};try{recognition.start()}catch{setTimeout(()=>{if(callActive)startListening()},700)}}
-$('call').onclick=()=>{if(callActive){callActive=false;stopListening();$('call').textContent='☎ START VOICE';status('CALL ENDED')}else{callActive=true;$('call').textContent='☎ END CALL';startListening()}};
-$('stop').onclick=()=>{callActive=false;stopListening();if(window.speechSynthesis)speechSynthesis.cancel();$('call').textContent='☎ START VOICE';status('STOPPED')};
-$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';if(muted&&window.speechSynthesis)speechSynthesis.cancel()};
+const themes=[
+['Deep Space','#050914','#66e5ff','#8d79ff'],['Ocean Blue','#041a2d','#4fdcff','#2376ff'],['Aurora Green','#061b19','#62ffc4','#55aaff'],['Nebula Purple','#130923','#c18aff','#6b75ff'],['Solar Gold','#1d1307','#ffd47a','#ff8b43'],
+['Mars Red','#210b12','#ff8a7a','#ff4d67'],['Arctic Ice','#071923','#a7f3ff','#6caeff'],['Midnight','#03040a','#9aabff','#4b5cff'],['Galaxy Pink','#210d24','#ff8bd5','#9b7bff'],['Emerald','#041b17','#66f5ad','#18a88a'],
+['Cyberpunk','#170b22','#ff64df','#50f4ff'],['Moonlight','#111827','#d8e6ff','#8398ca'],['Volcano','#220e08','#ffb36b','#ff4e36'],['Sapphire','#06102a','#74a9ff','#625dff'],['Rose Gold','#21121b','#ffc1b9','#dc8eaa'],
+['Tropical','#06211e','#73ffd2','#b0ec68'],['Cosmic Dust','#171226','#d2a5ff','#79a9ff'],['Starlight','#11172b','#fff0b5','#8ccfff'],['Black Hole','#030308','#c1a5ff','#6a4aff'],['Plasma','#160923','#f58cff','#69e9ff'],
+['Sky Blue','#081b2a','#9be8ff','#5a9dff'],['Jade','#071d18','#a1ffd0','#3bc79b'],['Amethyst','#170c27','#d0a4ff','#8d66dd'],['Copper','#21140d','#ffc28b','#b66b43'],['Silver','#10151d','#e1efff','#8ba8c8'],
+['Coral Reef','#1c1019','#ffb0a0','#ff6f91'],['Forest Night','#071810','#a0e9a8','#3a9b75'],['Electric Blue','#030f24','#55f4ff','#376bff'],['Dreamscape','#170d25','#f1a8ff','#8ab5ff'],['Quantum','#080e1d','#8ffff0','#bc86ff']
+];
+let activeTheme=0, history=JSON.parse(localStorage.getItem('misbah_chat_history')||'[]'), endpoint=localStorage.getItem('misbah_endpoint')||'/api/chat', selectedImage=null, muted=false, busy=false, liveSocket=null, liveStream=null;
+const conversation=$('conversation');
+function setStatus(s){$('state').textContent=s.toUpperCase();$('connection').textContent=s.toUpperCase()}
+function applyTheme(i){activeTheme=i;const t=themes[i];document.documentElement.style.setProperty('--bg',t[1]);document.documentElement.style.setProperty('--accent',t[2]);document.documentElement.style.setProperty('--accent2',t[3]);document.documentElement.style.setProperty('--glow',t[2]+'55');document.body.style.background=`radial-gradient(ellipse at 50% 38%,${t[1]} 0,#050914 80%)`;document.querySelectorAll('.theme').forEach((b,n)=>b.classList.toggle('selected',n===i));localStorage.setItem('misbah_theme',i)}
+themes.forEach((t,i)=>{const b=document.createElement('button');b.className='theme';b.innerHTML=`<i style="--swatch:linear-gradient(90deg,${t[2]},${t[3]})"></i>${i+1}. ${t[0]}`;b.onclick=()=>applyTheme(i);$('themeGrid').appendChild(b)});
+applyTheme(Math.min(29,Math.max(0,Number(localStorage.getItem('misbah_theme')||0))));
+function addMessage(text,who,imageUrl){const el=document.createElement('div');el.className='msg '+who;el.textContent=text;if(imageUrl){const img=document.createElement('img');img.src=imageUrl;img.alt='আপলোড করা ছবি';el.appendChild(img)}conversation.appendChild(el);conversation.scrollTop=conversation.scrollHeight;history.push({text,who,time:Date.now()});history=history.slice(-100);localStorage.setItem('misbah_chat_history',JSON.stringify(history))}
+function loadHistory(){conversation.innerHTML='';history.forEach(m=>{const el=document.createElement('div');el.className='msg '+m.who;el.textContent=m.text;conversation.appendChild(el)});conversation.scrollTop=conversation.scrollHeight}
+async function sendMessage(text,imageData){if(busy||(!text.trim()&&!imageData))return;busy=true;addMessage(text||'এই ছবিটি বিশ্লেষণ করো।','user',imageData);$('message').value='';$('image').value='';$('preview')?.remove();selectedImage=null;setStatus('THINKING');try{const payload={message:text,context:'তুমি MISBAH POWERFUL AI। ব্যবহারকারীর ভাষায় পরিষ্কার ও সহায়ক উত্তর দেবে।',history:history.slice(-20).map(x=>({role:x.who==='user'?'user':'assistant',content:x.text}))};if(imageData)payload.image=imageData;const r=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)});const d=await r.json();if(!r.ok)throw Error(d.error||'API request failed');const answer=d.reply||d.response||d.text;if(!answer)throw Error('AI reply পাওয়া যায়নি');addMessage(answer,'ai')}catch(e){addMessage('সংযোগে সমস্যা: '+e.message,'ai');setStatus('ERROR')}finally{busy=false;if($('send'))$('send').disabled=false}}
 $('form').onsubmit=e=>{e.preventDefault();sendMessage($('message').value,selectedImage)};
-$('image').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/'))return alert('শুধু ছবি নির্বাচন করুন');if(f.size>5*1024*1024)return alert('ছবির আকার ৫ MB-এর কম হতে হবে');const reader=new FileReader();reader.onload=()=>{selectedImage=reader.result;$('preview').textContent='ছবি যুক্ত হয়েছে: '+f.name;$('preview').style.display='block'};reader.readAsDataURL(f)};
+$('image').onchange=e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')||f.size>5*1024*1024){alert('৫ MB-এর কম সাইজের ছবি নির্বাচন করুন।');return}const r=new FileReader();r.onload=()=>{selectedImage=r.result;setStatus('IMAGE READY')};r.readAsDataURL(f)};
 $('newchat').onclick=()=>{conversation.innerHTML='';history=[];localStorage.removeItem('misbah_chat_history');addMessage('নতুন কথোপকথন শুরু হয়েছে।','ai')};
-$('clear').onclick=()=>{if(confirm('এই ডিভাইসের সংরক্ষিত চ্যাট মুছবেন?')){$('newchat').click()}};
-$('history').onclick=()=>{conversation.innerHTML='';loadHistory();status('HISTORY LOADED')};
-$('settings').onclick=()=>{$('endpoint').value=endpoint;$('language').value=language;$('persona').value=persona;$('modal').classList.add('show')};
-$('close').onclick=()=>$('modal').classList.remove('show');
-$('save').onclick=()=>{endpoint=$('endpoint').value.trim()||'/api/chat';language=$('language').value.trim()||'bn-BD';persona=$('persona').value.trim();localStorage.setItem('misbah_endpoint',endpoint);localStorage.setItem('misbah_language',language);localStorage.setItem('misbah_persona',persona);$('modal').classList.remove('show')};
-$('message').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('form').requestSubmit()}});
-loadHistory();
-// Animated particle core
-const c=$('core'),ctx=c.getContext('2d');let W=0,H=0,pts=[],t=0;
-function resize(){const d=Math.min(devicePixelRatio||1,2),r=c.getBoundingClientRect();c.width=r.width*d;c.height=r.height*d;W=r.width;H=r.height;ctx.setTransform(d,0,0,d,0,0);pts=Array.from({length:620},()=>{const a=Math.random()*Math.PI*2,z=Math.random()*2-1;return{a,z,r:Math.random()*1.5+.35,v:(Math.random()-.5)*.006}})}
-function draw(){t+=.008;ctx.clearRect(0,0,W,H);const R=Math.min(W,H)*.39,cx=W/2,cy=H/2;const g=ctx.createRadialGradient(cx,cy,1,cx,cy,R*1.5);g.addColorStop(0,'#55f0b022');g.addColorStop(1,'#55f0b000');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);ctx.save();ctx.translate(cx,cy);ctx.rotate(t*.2);for(let i=0;i<3;i++){ctx.beginPath();ctx.ellipse(0,0,R*(1.12+i*.1),R*(.38+i*.08),i*.7,0,Math.PI*2);ctx.strokeStyle=['#55f0b055','#62dfff44','#eac47a33'][i];ctx.stroke()}ctx.restore();pts.forEach(p=>{p.a+=p.v;const x=Math.cos(p.a)*Math.sqrt(1-p.z*p.z),y=p.z,z=Math.sin(p.a)*Math.sqrt(1-p.z*p.z);const xx=cx+x*R,yy=cy+y*R;ctx.fillStyle=z>0?'#62dfffbb':'#55f0b0aa';ctx.beginPath();ctx.arc(xx,yy,p.r,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)}
-addEventListener('resize',resize);resize();draw();
+$('clear').onclick=()=>{if(confirm('সংরক্ষিত চ্যাট মুছবেন?'))$('newchat').click()};
+$('history').onclick=()=>{loadHistory();setStatus('HISTORY LOADED')};
+$('openSettings').onclick=()=>$('drawer').classList.add('open');$('closeSettings').onclick=()=>$('drawer').classList.remove('open');$('drawer').onclick=e=>{if(e.target===$('drawer'))$('drawer').classList.remove('open')};
+$('motion').onchange=e=>$('scene').dataset.motion=e.target.value;
+$('autoMotion').onchange=e=>{if(!e.target.checked)$('scene').dataset.motion='';else $('scene').dataset.motion=$('motion').value};
+$('speed').oninput=e=>document.documentElement.style.setProperty('--motion-speed',(11-Number(e.target.value))+'s');
+$('rings').onchange=e=>document.querySelector('.ring').style.display=e.target.checked?'block':'none';
+$('moonToggle').onchange=e=>document.querySelector('.moon').style.display=e.target.checked?'block':'none';
+$('coreSize').onchange=e=>{const v={small:'220px',normal:'clamp(210px,48vw,340px)',large:'clamp(250px,58vw,390px)'}[e.target.value];document.documentElement.style.setProperty('--planet-size',v)};
+$('stars').onchange=e=>starEnabled=e.target.checked;
+$('touch3d').onchange=e=>touchEnabled=e.target.checked;
+let touchEnabled=true,drag=false,lastX=0,lastY=0,rotX=0,rotY=0;
+const scene=$('scene'),orb=$('orbitSystem');
+scene.addEventListener('pointerdown',e=>{if(!touchEnabled)return;drag=true;lastX=e.clientX;lastY=e.clientY;scene.setPointerCapture(e.pointerId)});
+scene.addEventListener('pointermove',e=>{if(!drag)return;rotY+=(e.clientX-lastX)*.55;rotX-=(e.clientY-lastY)*.45;rotX=Math.max(-35,Math.min(35,rotX));lastX=e.clientX;lastY=e.clientY;orb.style.transform=`rotateX(${rotX}deg) rotateY(${rotY}deg)`});
+scene.addEventListener('pointerup',()=>drag=false);scene.addEventListener('pointercancel',()=>drag=false);
+$('call').onclick=async()=>{addMessage('Live Voice চালুর জন্য সার্ভারের /api/live-session সংযোগ এখনো প্রস্তুত নয়। পরের ধাপে Backend যুক্ত করতে হবে।','ai');setStatus('LIVE VOICE NOT CONFIGURED')};
+$('stop').onclick=()=>{if(liveSocket)liveSocket.close();if(liveStream)liveStream.getTracks().forEach(t=>t.stop());setStatus('STOPPED')};
+$('mute').onclick=()=>{muted=!muted;$('mute').textContent=muted?'🔇':'🔊';$('mute').classList.toggle('active',muted)};
+$('voiceLanguage').onchange=e=>localStorage.setItem('misbah_voice_language',e.target.value);
+$('speaker').onchange=e=>muted=!e.target.checked;
+const canvas=$('space'),ctx=canvas.getContext('2d');let stars=[],starEnabled=true;
+function resizeSpace(){const d=Math.min(devicePixelRatio||1,2);canvas.width=innerWidth*d;canvas.height=innerHeight*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:Math.min(220,Math.floor(innerWidth*innerHeight/5000))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.2,a:Math.random(),v:Math.random()*.012+.002}))}
+function drawSpace(){ctx.clearRect(0,0,innerWidth,innerHeight);if(starEnabled)stars.forEach(s=>{s.a+=s.v;if(s.a>1)s.a=0;ctx.globalAlpha=.25+s.a*.65;ctx.fillStyle='#d8edff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()});ctx.globalAlpha=1;requestAnimationFrame(drawSpace)}
+addEventListener('resize',resizeSpace);resizeSpace();drawSpace();loadHistory();setStatus('READY');
 })();
 </script>
-</body></html>
+</body>
+</html>
